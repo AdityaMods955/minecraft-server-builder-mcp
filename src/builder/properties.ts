@@ -18,8 +18,8 @@ export function updateProperties(text: string, updates: Properties): string {
     const key = found[1]!; const value = pending.get(key)!; pending.delete(key);
     return key + '=' + value;
   });
-  for (const [key, value] of pending) lines.push(key + '=' + value);
   while (lines.at(-1) === '') lines.pop();
+  for (const [key, value] of pending) lines.push(key + '=' + value);
   return lines.join('\n');
 }
 export async function readProperties(path: string): Promise<Properties> { return parseProperties(await readFile(path, 'utf8')); }
