@@ -10,7 +10,7 @@ async function body(req: IncomingMessage): Promise<Record<string, unknown>> {
   if (!raw) return {};
   const parsed: unknown = JSON.parse(raw);
   if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw new Error('Expected a JSON object');
-  return Object.assign({}, parsed);
+  return { ...(parsed as Record<string, unknown>) };
 }
 function json(res: ServerResponse, code: number, data: unknown): void { res.writeHead(code, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' }); res.end(JSON.stringify(data)); }
 export function createConsoleHttpServer(manager = new ServerManager()): Server {
